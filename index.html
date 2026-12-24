@@ -105,8 +105,8 @@ section{padding:110px 0}
 .ticks li:before{content:"";position:absolute;left:0;top:17px;width:14px;height:8px;border-left:2px solid var(--brand2);border-bottom:2px solid var(--brand2);transform:rotate(-45deg)}
 
 /* parallax band */
-.para{min-height:420px;display:flex;align-items:center;color:#fff;position:relative;background:#222 url(img/haulroad.jpg) center/cover;background-attachment:fixed}
-.para:before{content:"";position:absolute;inset:0;background:rgba(0,40,34,.72)}
+.para{min-height:420px;display:flex;align-items:center;color:#fff;position:relative;background:#222 url(img/p07.jpg) center/cover;background-attachment:fixed}
+.para:before{content:"";position:absolute;inset:0;background:rgba(0,40,34,.78)}
 .para blockquote{margin:0;font:600 clamp(1.8rem,3.6vw,2.9rem)/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;max-width:900px}
 .para cite{display:block;margin-top:18px;font:500 .9rem Inter,sans-serif;font-style:normal;color:#cfd6d4;letter-spacing:.08em;text-transform:uppercase}
 
@@ -134,9 +134,9 @@ textarea{min-height:90px;resize:vertical;grid-column:1/-1}
 .route .btn{justify-content:center;margin-bottom:10px}
 
 /* projects */
-.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:46px}
-.gal figure{margin:0;position:relative;overflow:hidden;background:#ccc;grid-column:span 4;aspect-ratio:4/3}
-.gal figure.wide{grid-column:span 8;aspect-ratio:auto}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:270px;grid-auto-flow:dense;gap:14px;margin-top:46px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#ccc;grid-column:span 4}
+.gal figure.wide{grid-column:span 8}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-size:.88rem}
@@ -210,7 +210,7 @@ footer .base{border-top:1px solid #2c3138;margin-top:40px;padding-top:22px;displ
  .regions,.svc-grid,.proc{grid-template-columns:1fr 1fr}
  .region{border-right:0;padding:26px 0!important;border-bottom:1px solid var(--line)}
  .split,.builder,.offices,.svc-detail .cols{grid-template-columns:1fr}
- .gal figure,.gal figure.wide{grid-column:span 6;aspect-ratio:4/3}
+ .gal{grid-auto-rows:230px}.gal figure,.gal figure.wide{grid-column:span 6}
  footer .cols{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
@@ -347,21 +347,28 @@ footer .base{border-top:1px solid #2c3138;margin-top:40px;padding-top:22px;displ
 <section id="work">
  <div class="w">
   <div class="reveal">
-   <div class="kick">Works</div>
-   <h2>Civil works, from set-out to handover</h2>
-   <p class="lead">Roads, earthworks, drainage, structures, water and the people and plant behind them. Photos marked &ldquo;Our site&rdquo; are from projects we worked on; the others show the type of work we support in each region.</p>
+   <div class="kick">Plant &amp; equipment</div>
+   <h2>Plant and equipment at work</h2>
+   <p class="lead">Excavators, haulers, rollers and dozers: the machines we hire, operate and manage on roads, earthworks, drainage and mining jobs. Photos marked &ldquo;Our site&rdquo; are from our own projects; the others show the type of plant we supply, with credits below.</p>
    <div class="filters chips" id="galFilter" data-g="gal" data-single>
-    <button class="chip" aria-pressed="true">All</button><button class="chip">Southern Africa</button><button class="chip">Europe</button><button class="chip">North America</button>
+    <button class="chip" aria-pressed="true">All</button><button class="chip">Excavation</button><button class="chip">Haulage</button><button class="chip">Compaction</button><button class="chip">Dozing</button>
    </div>
   </div>
   <div class="gal" id="gal">
-   <figure class="wide" data-r="Southern Africa"><img src="img/haul.jpg" alt="Long straight haul road through bush, freshly formed" loading="lazy"><span class="rg">Our site</span><figcaption><b>Mine access and haul road</b><small>Earthworks and layerworks, KwaZulu-Natal, South Africa</small></figcaption></figure>
-   <figure data-r="Southern Africa"><img src="img/setout.jpg" alt="Stripped face with survey set-out peg" loading="lazy"><span class="rg">Our site</span><figcaption><b>Survey and set-out</b><small>Pegging cut faces before excavation</small></figcaption></figure>
-   <figure data-r="Southern Africa"><img src="img/haulroad.jpg" alt="Haul road formation under construction" loading="lazy"><span class="rg">Our site</span><figcaption><b>Road formation</b><small>Shaping and compacting the formation layer</small></figcaption></figure>
-   <figure data-r="Southern Africa"><img src="img/adt.jpg" alt="Bell articulated dump truck on haul route" loading="lazy"><span class="rg">Our site</span><figcaption><b>Plant on site</b><small>Bell B30E ADT moving fill on the haul route</small></figcaption></figure>
-   <!--GALLERY-EXTRA-->
+   <figure class="wide" data-r="Haulage"><img src="img/adt.jpg" alt="Articulated dump truck" loading="lazy"><span class="rg">Our site</span><figcaption><b>Articulated dump truck</b><small>Bell B30E on a haul road we built, KwaZulu-Natal</small></figcaption></figure>
+   <figure data-r="Excavation"><img src="img/p02.jpg" alt="Tracked excavator" loading="lazy"><figcaption><b>Tracked excavator</b><small>Bulk excavation and trenching</small></figcaption></figure>
+   <figure data-r="Compaction"><img src="img/p07.jpg" alt="Smooth-drum roller" loading="lazy"><figcaption><b>Smooth-drum roller</b><small>Layerworks compaction to spec</small></figcaption></figure>
+   <figure data-r="Excavation"><img src="img/p01.jpg" alt="Culvert installation" loading="lazy"><figcaption><b>Culvert installation</b><small>Excavator placing large-diameter pipe</small></figcaption></figure>
+   <figure data-r="Compaction"><img src="img/p06.jpg" alt="Asphalt resurfacing" loading="lazy"><figcaption><b>Asphalt resurfacing</b><small>Paver and tandem roller working together</small></figcaption></figure>
+   <figure class="wide" data-r="Haulage"><img src="img/p04.jpg" alt="Plant transport" loading="lazy"><figcaption><b>Plant transport</b><small>Low-loader moving an excavator between sites</small></figcaption></figure>
+   <figure data-r="Dozing"><img src="img/p11.jpg" alt="Dozer in open-cast mining" loading="lazy"><figcaption><b>Dozer in open-cast mining</b><small>Bulk earthmoving and stockpile work</small></figcaption></figure>
+   <figure data-r="Excavation"><img src="img/p03.jpg" alt="Excavator on site" loading="lazy"><figcaption><b>Excavator on site</b><small>Digging and loading for services</small></figcaption></figure>
+   <figure data-r="Compaction"><img src="img/p08.jpg" alt="Roller on access road" loading="lazy"><figcaption><b>Roller on access road</b><small>Gravel road compaction</small></figcaption></figure>
+   <figure data-r="Compaction"><img src="img/p09.jpg" alt="Vibratory roller" loading="lazy"><figcaption><b>Vibratory roller</b><small>Road works compaction</small></figcaption></figure>
+   <figure data-r="Excavation"><img src="img/p05.jpg" alt="Compact excavator" loading="lazy"><figcaption><b>Compact excavator</b><small>Paths, drainage and tight sites</small></figcaption></figure>
+   <figure class="wide" data-r="Excavation"><img src="img/p10.jpg" alt="Plant on a rail project" loading="lazy"><figcaption><b>Plant on a rail project</b><small>Excavators and access platforms on a structures job</small></figcaption></figure>
   </div>
-  <p class="credits" id="credits"></p>
+  <p class="credits" id="credits">Photo credits (Wikimedia Commons, used under their licences, cropped): <a href="https://commons.wikimedia.org/wiki/File:2025_08_24_Caterpillar-Kettenbagger.jpg" target="_blank" rel="noopener">Tracked excavator</a>: HГq, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:CAT_CS563E_-_54831937903.jpg" target="_blank" rel="noopener">Smooth-drum roller</a>: Alexandre Prevot, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:2017_BLM_California_Employee_Photo_Contest-_BLM_Careers_(23643948478).jpg" target="_blank" rel="noopener">Culvert installation</a>: blmcalifornia, Public domain; <a href="https://commons.wikimedia.org/wiki/File:(2018.07.26)_Recape_de_ruas_no_Rosemary_(42938942124).jpg" target="_blank" rel="noopener">Asphalt resurfacing</a>: Prefeitura de Itapevi from Itapevi, Brasil, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:A_low_loader_collecting_a_mechanical_digger_on_Mead_Park,_Bickington_-_geograph.org.uk_-_8333289.jpg" target="_blank" rel="noopener">Plant transport</a>: Roger A Smith, CC BY-SA 2.0; <a href="https://commons.wikimedia.org/wiki/File:Bulldozer_de_GAC_a_Kamsar_43.jpg" target="_blank" rel="noopener">Dozer in open-cast mining</a>: Aboubacarkhoraa, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:379th_Civil_Engineer_Squadron_facilitates_install_of_upgraded_electrical_equipment_(9380806).jpg" target="_blank" rel="noopener">Excavator on site</a>: U.S. Air Force photo by Tech. Sgt. Justin Norton, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Dampveivals_på_Krabyskogen_II.jpg" target="_blank" rel="noopener">Roller on access road</a>: Øyvind Holmstad, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Drive_through_Mbale_town_IMG_0617_Drive_through_Mbale_town.jpg" target="_blank" rel="noopener">Vibratory roller</a>: Babigumira Peter Ahabwe, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:An_excavator_parked_at_stop_2_(50f04b90-e0d4-44f0-aace-71db023d8056).JPG" target="_blank" rel="noopener">Compact excavator</a>: NPS Photo, Public domain; <a href="https://commons.wikimedia.org/wiki/File:Grafton_Train_Station,_Double_Tracking_IV.jpg" target="_blank" rel="noopener">Plant on a rail project</a>: Ingolfson, Public domain.</p>
  </div>
 </section>
 
