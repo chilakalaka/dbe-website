@@ -201,6 +201,20 @@ footer .base{border-top:1px solid #2c3138;margin-top:40px;padding-top:22px;displ
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 
+
+/* diaspora questionnaire */
+.dia{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.dia .perks{list-style:none;padding:0;margin:24px 0}
+.dia .perks li{padding:12px 0 12px 34px;border-bottom:1px solid #2f353c;position:relative;color:#dfe3e6}
+.dia .perks li:before{content:"";position:absolute;left:0;top:19px;width:14px;height:8px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
+.qform{background:#fff;color:var(--ink);padding:34px 36px;border-top:4px solid var(--amber)}
+.qform .q{margin-bottom:22px}
+.qform .q>.lbl{display:block;font:700 1.1rem/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px}
+.qform .prog{height:4px;background:var(--stone);margin-bottom:24px}.qform .prog i{display:block;height:100%;width:0;background:var(--brand2);transition:width .3s}
+.qform .note{font-size:.82rem;color:var(--mute);margin:14px 0 0}
+.qform .go{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media (max-width:980px){.dia{grid-template-columns:1fr}}
+@media (max-width:620px){.qform{padding:26px 20px}}
 @media (hover:none),(max-width:900px){.hero,.para{background-attachment:scroll}}
 @media (max-width:980px){
  nav .links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--paper);padding:10px 24px 20px;border-bottom:1px solid var(--line)}
@@ -240,7 +254,7 @@ footer .base{border-top:1px solid #2c3138;margin-top:40px;padding-top:22px;displ
 <nav><div class="w">
  <a class="brand" href="#top"><img src="img/logo-ink.png" alt="dbe logo"><span>Design Build Engineering</span></a>
  <div class="links" id="links">
-  <a href="#services">Services</a><a href="#find">Find a professional</a><a href="#experience">Experience</a><a href="#liners">Liners</a><a href="#offices">Contact</a>
+  <a href="#services">Services</a><a href="#find">Find a professional</a><a href="#experience">Experience</a><a href="#liners">Liners</a><a href="#home">Build at home</a><a href="#offices">Contact</a>
  </div>
  <a class="btn k" href="#find">Start an enquiry</a>
  <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">&#9776;</button>
@@ -404,6 +418,32 @@ footer .base{border-top:1px solid #2c3138;margin-top:40px;padding-top:22px;displ
     <line x1="39" y1="90" x2="39" y2="110" stroke="#14201c"/><text x="8" y="124">Anchor trench</text>
    </svg>
   </div>
+ </div>
+</section>
+
+
+<section class="dark" id="home">
+ <div class="w dia">
+  <div class="reveal">
+   <div class="kick">Living abroad?</div>
+   <h2>Building at home in Malawi from the USA or UK</h2>
+   <p class="lead">Plan your house or plot in Malawi with an engineer you can reach, who will tell you what is really happening on site. Start with a free consultation by WhatsApp or video call.</p>
+   <ul class="perks">
+    <li>Free first consultation, no obligation</li>
+    <li>Honest advice on your plot, plans and budget before you send money</li>
+    <li>Engineers on the ground in Lilongwe, with photos and updates you can trust</li>
+    <li>One contact person from first call to handover</li>
+   </ul>
+  </div>
+  <form class="qform reveal" id="qform" onsubmit="return false">
+   <div class="prog"><i id="qprog"></i></div>
+   <div id="qs"></div>
+   <div class="go">
+    <a class="btn g" id="qWa" href="https://wa.me/13139852311" target="_blank" rel="noopener">Book my free consultation on WhatsApp</a>
+    <a class="btn k" id="qMail" href="#">Send by email</a>
+   </div>
+   <p class="note">Your answers go to Khungwa at our Lilongwe office, who will contact you to arrange your free consultation.</p>
+  </form>
  </div>
 </section>
 
@@ -607,6 +647,35 @@ document.querySelectorAll('.svc').forEach(b=>b.onclick=()=>{
  document.getElementById('useSvc').onclick=()=>{setChips('pro',s.pro);setChips('res',s.res);update();};
 });
 document.querySelectorAll('[data-pre]').forEach(a=>a.addEventListener('click',()=>{const g=document.querySelector('.chips[data-g="type"]');g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));setChips('type',[a.dataset.pre]);setChips('res',['HDPE liner install']);update();}));
+
+
+/* diaspora screening questions: edit this list to change the form and the WhatsApp message */
+const QUESTIONS=[
+ {id:'live',q:'Where do you live now?',type:'chips',opts:['USA','UK','Other']},
+ {id:'plot',q:'Do you already have a plot in Malawi?',type:'chips',opts:['Yes, with title deed / lease','Yes, documents in progress','Not yet, still looking']},
+ {id:'where',q:'Where is the plot (or where do you want to build)?',type:'chips',opts:['Lilongwe','Blantyre','Mzuzu','Zomba','Other']},
+ {id:'what',q:'What do you want to build?',type:'chips',opts:['Family house','Rental units','Boundary wall / gate','Finish a stalled build','Commercial building','Not sure yet']},
+ {id:'when',q:'When would you like to start?',type:'chips',opts:['Within 3 months','3 to 12 months','Just planning']},
+ {id:'plans',q:'Do you have drawings or a budget in mind?',type:'chips',opts:['Drawings and budget','Budget only','Neither yet']},
+ {id:'name',q:'Your name and best time to call (with time zone)',type:'text',ph:'e.g. Grace, weekdays after 6pm UK'}
+];
+(function(){
+ const box=document.getElementById('qs'),A={};
+ QUESTIONS.forEach((x,i)=>{const d=document.createElement('div');d.className='q';
+  d.innerHTML='<span class="lbl">'+(i+1)+'. '+x.q+'</span>'+(x.type==='chips'?'<div class="chips">'+x.opts.map(o=>'<button type="button" class="chip" aria-pressed="false">'+o+'</button>').join('')+'</div>':'<input data-q="'+x.id+'" placeholder="'+(x.ph||'')+'">');
+  box.appendChild(d);
+  d.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{d.querySelectorAll('.chip').forEach(y=>y.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');A[x.id]=c.textContent;upd();});
+  const inp=d.querySelector('input');if(inp)inp.oninput=()=>{A[x.id]=inp.value.trim();upd();};
+ });
+ function upd(){
+  const n=QUESTIONS.filter(x=>A[x.id]).length;document.getElementById('qprog').style.width=(n/QUESTIONS.length*100)+'%';
+  const L=['Hello Khungwa, I would like a free consultation about building in Malawi.'].concat(QUESTIONS.filter(x=>A[x.id]).map(x=>x.q.replace(/\?$/,'')+': '+A[x.id]));
+  const t=L.join('\n');
+  document.getElementById('qWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  document.getElementById('qMail').href='mailto:'+OFFICES.mw.email+'?subject='+encodeURIComponent('Free consultation - building in Malawi'+(A.live?' - from '+A.live:''))+'&body='+encodeURIComponent(t);
+ }
+ upd();
+})();
 
 /* gallery filter */
 function filterGal(){const r=state.gal[0]||'All';document.querySelectorAll('#gal figure').forEach(f=>f.style.display=(r==='All'||f.dataset.r===r)?'':'none');}
