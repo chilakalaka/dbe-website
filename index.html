@@ -651,13 +651,14 @@ document.querySelectorAll('[data-pre]').forEach(a=>a.addEventListener('click',()
 
 /* diaspora screening questions: edit this list to change the form and the WhatsApp message */
 const QUESTIONS=[
- {id:'live',q:'Where do you live now?',type:'chips',opts:['USA','UK','Other']},
- {id:'plot',q:'Do you already have a plot in Malawi?',type:'chips',opts:['Yes, with title deed / lease','Yes, documents in progress','Not yet, still looking']},
- {id:'where',q:'Where is the plot (or where do you want to build)?',type:'chips',opts:['Lilongwe','Blantyre','Mzuzu','Zomba','Other']},
- {id:'what',q:'What do you want to build?',type:'chips',opts:['Family house','Rental units','Boundary wall / gate','Finish a stalled build','Commercial building','Not sure yet']},
- {id:'when',q:'When would you like to start?',type:'chips',opts:['Within 3 months','3 to 12 months','Just planning']},
- {id:'plans',q:'Do you have drawings or a budget in mind?',type:'chips',opts:['Drawings and budget','Budget only','Neither yet']},
- {id:'name',q:'Your name and best time to call (with time zone)',type:'text',ph:'e.g. Grace, weekdays after 6pm UK'}
+ {id:'name',q:'Your name, and the country and city you live in',type:'text',ph:'e.g. Grace, Manchester, UK'},
+ {id:'where',q:'Project town or district in Malawi',type:'chips',opts:['Lilongwe','Blantyre','Mzuzu','Zomba','Other']},
+ {id:'plot',q:'Do you already have the land?',type:'chips',opts:['Yes, with title deed or lease','Yes, customary land or still being transferred','Not yet, still looking']},
+ {id:'what',q:'What do you want to build?',type:'chips',opts:['Family house','Rental houses or flats','Shop or commercial','Finish a building that has stopped','Fish pond, dam or irrigation','Other']},
+ {id:'plans',q:'Do you have house plans or drawings?',type:'chips',opts:['Yes','No','Some']},
+ {id:'budget',q:'Rough budget for the whole project (USD)',type:'chips',opts:['Under 15,000','15,000 - 40,000','40,000 - 100,000','Over 100,000','Not sure yet']},
+ {id:'when',q:'When would you like to start?',type:'chips',opts:['Next 3 months','3 - 6 months','6 - 12 months','Just exploring']},
+ {id:'call',q:'Best day and time for a call, and your time zone',type:'text',ph:'e.g. Saturdays 10am UK time'}
 ];
 (function(){
  const box=document.getElementById('qs'),A={};
@@ -669,7 +670,7 @@ const QUESTIONS=[
  });
  function upd(){
   const n=QUESTIONS.filter(x=>A[x.id]).length;document.getElementById('qprog').style.width=(n/QUESTIONS.length*100)+'%';
-  const L=['Hello Khungwa, I would like a free consultation about building in Malawi.'].concat(QUESTIONS.filter(x=>A[x.id]).map(x=>x.q.replace(/\?$/,'')+': '+A[x.id]));
+  const L=['CONSULT','Hello Khungwa, I would like a free consultation about building in Malawi.'].concat(QUESTIONS.filter(x=>A[x.id]).map(x=>x.q.replace(/\?$/,'')+': '+A[x.id]));
   const t=L.join('\n');
   document.getElementById('qWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   document.getElementById('qMail').href='mailto:'+OFFICES.mw.email+'?subject='+encodeURIComponent('Free consultation - building in Malawi'+(A.live?' - from '+A.live:''))+'&body='+encodeURIComponent(t);
